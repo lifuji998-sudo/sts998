@@ -1,0 +1,228 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+body, html {
+    height: 100%;
+    overflow: hidden;
+    background-color: #050510;
+    color: #fff;
+}
+
+/* 背景图 + 流星雨画布 */
+#meteor-shower {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    /* 建议替换为你本地的图片路径，例如：url('../images/bg-building.jpg') */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                url('../images/bg-building.webp') center/cover no-repeat;
+}
+
+/* 中央 Logo 区 */
+.logo-container {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+.gold-badge {
+    width: 100px;
+    height: 120px;
+    background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+    margin: 0 auto 15px;
+    border-radius: 50% 50% 10px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #5a3d00;
+    box-shadow: 0 0 30px rgba(248, 181, 0, 0.8);
+    border: 3px solid #ffe699;
+    position: relative;
+}
+.gold-badge i { font-size: 24px; position: absolute; top: -15px; text-shadow: 0 0 10px #fff; }
+.gold-badge span { font-size: 60px; font-weight: 900; font-family: 'Times New Roman', serif; line-height: 1; }
+.main-title {
+    font-size: 42px;
+    color: #f8b500;
+    text-shadow: 0 0 20px rgba(248, 181, 0, 0.8), 0 4px 6px #000;
+    letter-spacing: 5px;
+}
+.sub-title {
+    font-size: 14px;
+    color: #ccc;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* 四大按钮区 */
+.action-grid {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+.action-btn {
+    width: 200px;
+    height: 70px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    border: 2px solid transparent;
+}
+.btn-gold {
+    background: linear-gradient(180deg, #fde08d 0%, #d4af37 100%);
+    color: #333;
+    border-color: #ffeb99;
+}
+.btn-orange {
+    background: linear-gradient(180deg, #ff8c00 0%, #e63e00 100%);
+    border-color: #ffa64d;
+}
+.action-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+}
+
+/* 底部信息区 */
+.footer-info {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+    z-index: 10;
+}
+.contact-line span { color: #f8b500; font-weight: bold; font-size: 15px;}
+.payment-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 26px;
+    margin: 10px 0;
+    color: #fff;
+}
+.copyright { color: #888; font-size: 12px; }
+
+/* 左侧实时动态 */
+.live-panel-left {
+    position: fixed;
+    left: 20px;
+    top: 40%;
+    transform: translateY(-50%);
+    background: #000000;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    width: 200px;
+    z-index: 20;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    overflow: hidden;
+}
+.live-header {
+    font-size: 15px;
+    font-weight: bold;
+    color: #d4af37;
+    text-align: center;
+    padding: 10px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    background: rgba(212, 175, 55, 0.05);
+}
+.check-icon { color: #ff0000; font-weight: bold; margin-right: 5px; }
+.live-list-wrapper {
+    height: 180px;
+    overflow: hidden;
+    padding: 10px;
+}
+.live-list {
+    list-style: none;
+    font-size: 13px;
+    color: #d4af37;
+}
+.live-list li {
+    margin-bottom: 12px;
+    white-space: nowrap;
+}
+.live-list li span {
+    color: #fff;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* 右侧悬浮客服面板 */
+.floating-customer-service {
+    position: fixed;
+    right: 30px;
+    top: 20%;
+    z-index: 20;
+    width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.cs-avatar {
+    width: 100px;
+    height: 120px;
+    border-radius: 50px 50px 0 0;
+    overflow: hidden;
+    margin-bottom: -20px;
+    z-index: 2;
+}
+.cs-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.cs-panel {
+    background: linear-gradient(180deg, #a83871 0%, #6b1d4a 100%);
+    border-radius: 10px;
+    width: 100%;
+    padding-top: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.cs-item {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.cs-item i { font-size: 18px; }
+.qr-code-box { 
+    background: #fff; 
+    color: #333; 
+    padding: 10px; 
+    flex-direction: column; 
+    gap: 5px; 
+}
+.qr-code-box img { width: 90px; height: 90px; }
+.qr-code-box span { font-size: 12px; color: #a83871; font-weight: bold; }
+
+/* 手机端适配 */
+@media (max-width: 900px) {
+    .logo-container { top: 25%; }
+    .main-title { font-size: 32px; }
+    .action-grid { flex-direction: column; top: 60%; gap: 10px; }
+    .action-btn { width: 250px; height: 50px; font-size: 18px; }
+    .live-panel-left, .floating-customer-service { display: none; }
+    .footer-info { bottom: 10px; }
+}
